@@ -247,3 +247,5 @@ main > section[id]#visit { padding-top: 0; }
 .shot img { filter: brightness(1.18); }
 @media (min-width: 761px) and (max-height: 850px) { .box.has-pic { height: 26.5svh; } }
 @media (min-width: 761px) and (max-height: 850px) { .has-pic h3 { font-size: clamp(20px, min(2.1vw, 3.5svh), 36px); margin-bottom: 6px; } .has-pic p { font-size: clamp(14px, 1.05vw, 17px); } }
+.sign p a { font-weight: 700; text-decoration: underline; text-decoration-color: var(--acid); text-underline-offset: 5px; }
+.sign p a:hover { color: var(--acid); }

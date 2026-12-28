@@ -55,3 +55,7 @@ Vercel publishes every push to `main` at https://esummit.e-cellnitt.org/ within 
 
 People who ask their device for less motion get a still version, and so does any browser without WebGL.
 Fonts: Anybody and Hanken Grotesk, both under the SIL Open Font License.
+
+## Credits
+Website by **[Rajbir Singh](https://github.com/RAJBIR-SINGH-NITT)**: 3D launch and flight, event timeline, speaker lineup, countdown and event artwork.
+With [Mithun Sai](https://github.com/Mithun-Sai-007) (ALTERITY theme, 3D globe, gallery) and Pranav Dewangan (design refresh), for E-Cell NIT Trichy.
