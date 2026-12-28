@@ -1,6 +1,6 @@
 # ALTERITY — Dare to be different
 
-**Live website:** [E-Summit ’27, NIT Trichy](https://rajbir-singh-nitt.github.io/E-SUMMIT-27/)
+**Live website:** [E-Summit ’27, NIT Trichy](https://esummit.e-cellnitt.org/)
 
 The ALTERITY-themed landing page for E-Summit ’27, run by E-Cell NIT Trichy on 5–6 February 2027. The site features charcoal, electric lime and ivory styling, animated launch scenes, a countdown and an interactive gallery. Plain HTML, CSS and JavaScript require no build step.
 
@@ -31,7 +31,7 @@ Before the summit:
 - [ ] If the site moves to its own domain, update `og:url` and `og:image` in `index.html`
 
 ## Deployment
-GitHub Pages is configured under Settings → Pages → Deploy from a branch → `main`, `/ (root)`.
+Vercel publishes every push to `main` at https://esummit.e-cellnitt.org/ within a minute or so.
 
 ## What is where
 | Path | What it does |
