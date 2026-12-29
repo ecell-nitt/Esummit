@@ -239,13 +239,9 @@ main > section[id]#visit { padding-top: 0; }
 .contact a { display: inline-block; padding: 6px 0; font-size: 17px; font-weight: 600; text-decoration: underline; text-decoration-color: #d5fa5188; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
 .contact a:hover { color: var(--acid); }
 .contact ul { display: flex; flex-wrap: wrap; gap: 0 20px; margin: -6px 0 0; padding: 0; list-style: none; }
-.sign { display: flex; align-items: center; gap: 24px; margin-top: clamp(32px, 4vw, 60px); }
-.sign p { margin-right: auto !important; }
 @media (max-width: 1000px) { .contact { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 480px) { .contact { gap: 28px 18px; } .contact > :nth-child(n+3) { grid-column: 1 / -1; } .sign { flex-wrap: wrap; gap: 14px; } #contact .sign p { font-size: 14px; } }
+@media (max-width: 480px) { .contact { gap: 28px 18px; } .contact > :nth-child(n+3) { grid-column: 1 / -1; } }
 .has-pic small span { padding: 5px 8px 4px; margin: -5px -4px 0 0; background: var(--charcoal); color: var(--acid); text-shadow: none; }
 .shot img { filter: brightness(1.18); }
 @media (min-width: 761px) and (max-height: 850px) { .box.has-pic { height: 26.5svh; } }
 @media (min-width: 761px) and (max-height: 850px) { .has-pic h3 { font-size: clamp(20px, min(2.1vw, 3.5svh), 36px); margin-bottom: 6px; } .has-pic p { font-size: clamp(14px, 1.05vw, 17px); } }
-.sign p a { font-weight: 700; text-decoration: underline; text-decoration-color: var(--acid); text-underline-offset: 5px; }
-.sign p a:hover { color: var(--acid); }

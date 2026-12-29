@@ -1,0 +1,79 @@
+/* About, Why attend, the last line of the footer, text selection and the mouse pointer. */
+
+/* ---------- About: E-Cell, E-Summit, then the theme ---------- */
+main > section#about { padding-bottom: 0; }
+.tell {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px clamp(28px, 5vw, 88px);
+  padding: clamp(22px, 2.4vw, 38px) 0 clamp(44px, 5.4vw, 88px); border-top: 2px solid var(--charcoal);
+}
+.section-index + .tell { margin-top: 26px; }
+.tell h2 { position: sticky; top: 100px; align-self: start; margin: 0; line-height: .95; }
+.tell p { max-width: 62ch; margin: 0; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.6; color: var(--soft-ink); text-wrap: pretty; }
+.tell p + p { margin-top: 1em; }
+.tell .tell-big { max-width: 30ch; margin-bottom: clamp(18px, 1.8vw, 28px); font-size: clamp(22px, 2.35vw, 36px); line-height: 1.22; font-weight: 700; letter-spacing: -.015em; color: var(--charcoal); }
+.tell dl { margin: clamp(26px, 2.6vw, 42px) 0 0; }
+.tell dl div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 6px 28px; align-items: baseline; padding: 18px 0; border-top: 1px solid #17191440; }
+.tell dt { font: 850 clamp(21px, 1.75vw, 28px)/1.1 var(--display); font-stretch: 82%; letter-spacing: -.02em; }
+.tell dd { margin: 0; font-size: clamp(16px, 1.15vw, 18px); line-height: 1.5; color: var(--soft-ink); }
+
+.theme { margin-inline: calc(var(--pad) * -1); padding: clamp(48px, 6vw, 100px) var(--pad); background: var(--charcoal); color: var(--ivory); }
+main .theme .odd {
+  display: flex; margin: 0; max-width: none; font: 900 calc((100vw - 2 * var(--pad)) * .2)/.76 var(--display); font-stretch: 78%;
+  letter-spacing: 0; color: var(--ivory); white-space: nowrap; overflow: hidden; padding-block: .02em;
+}
+.odd i { flex: none; font-style: normal; text-align: center; }
+.odd i:nth-child(4) { font-stretch: 150%; color: var(--acid); }
+.theme-say { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 18px clamp(28px, 5vw, 88px); margin-top: clamp(28px, 3.4vw, 56px); }
+.theme-say p { max-width: 60ch; margin: 0; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.6; color: #d9d9cc; text-wrap: pretty; }
+.theme-say p + p { margin-top: 1em; }
+.theme-say .dare { font: 850 clamp(28px, 3vw, 48px)/1.02 var(--display); font-stretch: 84%; letter-spacing: -.03em; color: var(--acid); }
+
+/* ---------- Why attend: one line per reason ---------- */
+.why-list { margin: clamp(22px, 2.6vw, 42px) 0 0; padding: 0; list-style: none; border-bottom: 2px solid var(--charcoal); }
+.why-list li {
+  position: relative; isolation: isolate; display: grid; grid-template-columns: clamp(56px, 7vw, 110px) minmax(0, 5fr) minmax(0, 6fr);
+  gap: 8px clamp(16px, 2vw, 32px); align-items: baseline; padding: clamp(18px, 1.9vw, 30px) 0; border-top: 2px solid var(--charcoal);
+}
+.why-list li::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(var(--pad) * -1); background: var(--acid); transform: scaleY(0); transform-origin: bottom; transition: transform .28s cubic-bezier(.2, .8, .25, 1); }
+.why-list span { font: 800 clamp(20px, 1.7vw, 26px)/1 var(--display); color: var(--olive); }
+.why-list h3 { margin: 0; font-size: clamp(25px, 2.7vw, 42px); line-height: 1; }
+.why-list p { max-width: 52ch; margin: 0; font-size: clamp(16px, 1.2vw, 19px); line-height: 1.5; color: var(--soft-ink); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .why-list li:hover::before { transform: none; } }
+
+/* ---------- Last line of the footer ---------- */
+#contact .made { margin: clamp(34px, 4vw, 60px) 0 0; padding-top: clamp(20px, 2vw, 28px); border-top: 1px solid #efeee533; text-align: center; font-size: 17px; font-weight: 600; }
+.made svg { width: 1.15em; height: 1.05em; margin: 0 .12em; vertical-align: -.15em; fill: #f0324b; }
+@media (prefers-reduced-motion: no-preference) {
+  .made svg { animation: beat 1.6s ease-in-out infinite; }
+  @keyframes beat { 0%, 40%, 100% { transform: none; } 14% { transform: scale(1.2); } 26% { transform: scale(1.02); } 32% { transform: scale(1.12); } }
+}
+
+/* ---------- Selected text ---------- */
+::selection { background: var(--acid); color: var(--charcoal); -webkit-text-fill-color: var(--charcoal); text-shadow: none; }
+/* The Events section is lime itself, so there the two colours swap; its dark cards keep the lime */
+#events .run-head ::selection { background: var(--charcoal); color: var(--acid); -webkit-text-fill-color: var(--acid); }
+
+/* ---------- Mouse pointer: an arrow in our colours, the logo's rocket on anything you can click ----------
+   Plain CSS, so it moves exactly like the normal one. Delete this block to go back to the normal pointer. */
+@media (hover: hover) and (pointer: fine) {
+  html {
+    --arrow: url(../assets/cursor/arrow.png) 4 3, auto; --rocket: url(../assets/cursor/rocket.png) 3 3, pointer;
+  }
+  @supports (cursor: image-set(url(a.png) 1x) 0 0, auto) {
+    html {
+      --arrow: image-set(url(../assets/cursor/arrow.png) 1x, url(../assets/cursor/arrow-2x.png) 2x) 4 3, auto;
+      --rocket: image-set(url(../assets/cursor/rocket.png) 1x, url(../assets/cursor/rocket-2x.png) 2x) 3 3, pointer;
+    }
+  }
+  html, dialog { cursor: var(--arrow); }
+  :is(a, button, summary, .btn, .strip button, dialog button, #skip):not(:disabled) { cursor: var(--rocket); }
+  .past-nav .arrows button:disabled { cursor: var(--arrow); }
+}
+
+@media (max-width: 760px) {
+  .tell, .theme-say { grid-template-columns: 1fr; }
+  .tell h2 { position: static; }
+  .tell dl div { grid-template-columns: 1fr; padding: 14px 0; }
+  .why-list li { grid-template-columns: 46px minmax(0, 1fr); padding: 18px 0; }
+  .why-list p { grid-column: 2; }
+}

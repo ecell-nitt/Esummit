@@ -37,13 +37,12 @@ window.SITE = {
     registerUrl: ''
   },
 
-  // Listed smallest to largest. The flight path is drawn through them.
+  // Numbers from E-Cell. The flight path is drawn through them in this order; the last one is shown biggest.
   reach: [
-    { value: 6,      suffix: '',  label: 'competitions at E-Summit ’26',
-      note: 'Pitch Storm, Escape VC, Founders War Room, AI Bubble, Brand Forge and the Structural Resilience Challenge' },
-    { value: 1000,   suffix: '+', label: 'participants at E-Summit ’25', note: '' },
-    { value: 1050,   suffix: '',  label: 'registrations for E-Summit ’26', note: 'on Unstop' },
-    { value: 141739, suffix: '',  label: 'impressions for E-Summit ’26', note: 'on Unstop' }
+    { value: 15,     suffix: '+', label: 'competitions', note: 'Pitching, strategy, design, AI and more' },
+    { value: 5000,   suffix: '+', label: 'participants at E-Summit ’25', note: '' },
+    { value: 100,    suffix: '+', label: 'colleges across the country', note: 'with students taking part' },
+    { value: 200000, suffix: '+', label: 'impressions on Unstop', note: '' }
   ],
 
   // Every speaker gets the same card. photo: put the picture in assets/speakers

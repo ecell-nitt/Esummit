@@ -15,11 +15,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=28dec4">
-<link rel="stylesheet" href="css/studio.css?v=28dec4">
-<link rel="stylesheet" href="css/alterity.css?v=28dec4">
-<link rel="stylesheet" href="css/voyage.css?v=28dec4">
-<link rel="stylesheet" href="css/tracks.css?v=28dec5">
+<link rel="stylesheet" href="css/style.css?v=30dec1">
+<link rel="stylesheet" href="css/studio.css?v=30dec1">
+<link rel="stylesheet" href="css/alterity.css?v=30dec1">
+<link rel="stylesheet" href="css/voyage.css?v=30dec1">
+<link rel="stylesheet" href="css/tracks.css?v=30dec1">
+<link rel="stylesheet" href="css/about.css?v=30dec1">
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
@@ -92,11 +93,37 @@
 </section>
 
 <section class="about" id="about" data-tone="white">
-  <p class="section-index">02 / About E-Summit ’27 &amp; Theme</p>
-  <h2>Run by students since 2005</h2>
-  <p class="theme-intro">ALTERITY · Dare to be different. A theme for questioning familiar assumptions and building new ideas.</p>
-  <div class="cols">
-    <p class="lead"><span class="nb">E-Cell</span> is the entrepreneurship cell of NIT Trichy, a non-profit student team. We help people on campus take an idea, test it and build it into something real. <span class="nb">E-Summit</span> is the two days a year when all of that happens in one place.</p>
+  <p class="section-index">02 / About</p>
+  <div class="tell">
+    <h2><span class="nb">E-Cell</span></h2>
+    <div>
+      <p class="tell-big">We’re the entrepreneurship cell of NIT Trichy, a non-profit student team helping people start up since 2005.</p>
+      <p>We help people on campus take an idea, test it and build it into something real. Some come to us with a working prototype and some with only a question. Both are welcome.</p>
+      <p>Through the year we run HeadStart, Pitchers, Founder’s Meet and the Startup Internship Portal. <span class="nb">E-Summit</span> brings all of that energy together in one place.</p>
+    </div>
+  </div>
+  <div class="tell">
+    <h2><span class="nb">E-Summit ’27</span></h2>
+    <div>
+      <p class="tell-big">Two days with founders, industry experts and students from colleges across the country.</p>
+      <p><span class="nb">E-Summit</span> is our flagship event. On 5 and 6 February 2027, come and hear from people who have built companies, pick up a new skill in a workshop, and put your own idea in front of people who can help it grow.</p>
+      <dl>
+        <div><dt>Guest lectures</dt><dd>Founders and business leaders tell you how they did it, mistakes included.</dd></div>
+        <div><dt>Industry experts</dt><dd>Meet people who do this for a living, and ask them what you can’t find online.</dd></div>
+        <div><dt>Competitions</dt><dd>Pitch, plan, design and solve. Take on teams from other colleges for exciting prizes.</dd></div>
+      </dl>
+    </div>
+  </div>
+  <!-- One letter is always different: js/alterity.js moves it with the scroll and the mouse -->
+  <div class="theme">
+    <h2 class="odd" id="odd" aria-label="Our theme: ALTERITY"><i>A</i><i>L</i><i>T</i><i>E</i><i>R</i><i>I</i><i>T</i><i>Y</i></h2>
+    <div class="theme-say">
+      <p class="dare">Dare to be different.</p>
+      <div>
+        <p>Alterity means otherness: being different from everything around you. New ideas start out that way. They sound odd, people doubt them, and then one day everyone is using them.</p>
+        <p>So this year’s theme is a dare. Question what everyone takes for granted. Back the idea your friends laughed at. Then come and build it at <span class="nb">E-Summit ’27</span>.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -141,11 +168,13 @@
 <section id="why-attend" class="why" data-tone="white">
   <p class="section-index">06 / Why Attend?</p>
   <h2>Why attend?</h2>
-  <div class="why-grid">
-    <article><span>01</span><h3>Learn from founders</h3><p>Hear entrepreneurs share their experiences in guest lectures and founder conversations.</p></article>
-    <article><span>02</span><h3>Test your ideas</h3><p>Put ideas into practice through startup pitches, design sprints and workshops.</p></article>
-    <article><span>03</span><h3>Meet your community</h3><p>Connect with students, mentors and builders through the NIT Trichy entrepreneurship community.</p></article>
-  </div>
+  <ol class="why-list">
+    <li><span>01</span><h3>Learn from founders</h3><p>Hear entrepreneurs and industry experts share their experiences in guest lectures and founder conversations.</p></li>
+    <li><span>02</span><h3>Get a shot at funding</h3><p>Pitch your startup to investors and mentors, and get the opportunity to raise funding for it.</p></li>
+    <li><span>03</span><h3>Win exciting prizes</h3><p>Take on competitions in pitching, strategy, design and AI, on your own or with your team.</p></li>
+    <li><span>04</span><h3>Test your ideas</h3><p>Put ideas into practice through startup pitches, design sprints and workshops.</p></li>
+    <li><span>05</span><h3>Meet your community</h3><p>Connect with students, mentors and builders through the NIT Trichy entrepreneurship community.</p></li>
+  </ol>
 </section>
 
 <section class="reach" id="reach" data-tone="black">
@@ -268,11 +297,7 @@
         </ul>
       </div>
     </div>
-    <div class="sign">
-      <a href="https://e-cellnitt.org/" target="_blank" rel="noopener"><img src="assets/logo-on-dark.svg" alt="E-Cell NIT Trichy website" width="52" height="70"></a>
-      <p>Website by <a href="https://github.com/RAJBIR-SINGH-NITT" target="_blank" rel="noopener">Rajbir Singh</a> and team, <span class="nb">E-Cell</span> NIT Trichy</p>
-      <a href="#top">Back to the launchpad</a>
-    </div>
+    <p class="made">Made with <svg role="img" aria-label="love" viewBox="0 0 24 22"><path d="M12 21.4C5.2 16.2 1 12.3 1 7.4 1 3.9 3.7 1.2 7.1 1.2c2 0 3.8.9 4.9 2.5 1.1-1.6 2.9-2.5 4.9-2.5C20.3 1.2 23 3.9 23 7.4c0 4.9-4.2 8.8-11 14z"/></svg> by <span class="nb">E-Cell</span> tech team</p>
   </footer>
 </section>
 </main>
@@ -286,20 +311,21 @@
     <form method="dialog"><button class="btn line" type="submit">Close</button></form>
   </div>
 </dialog>
-<script src="js/content.js?v=28dec4"></script>
+<script src="js/content.js?v=30dec1"></script>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="js/arcade.js?v=28dec4"></script>
-<script src="js/tracks.js?v=28dec4"></script>
-<script src="js/main.js?v=28dec4"></script>
-<script src="js/studio.js?v=28dec4"></script>
-<script src="js/wake.js?v=28dec4"></script>
+<script src="js/arcade.js?v=30dec1"></script>
+<script src="js/tracks.js?v=30dec1"></script>
+<script src="js/main.js?v=30dec1"></script>
+<script src="js/alterity.js?v=30dec1"></script>
+<script src="js/studio.js?v=30dec1"></script>
+<script src="js/wake.js?v=30dec1"></script>
 <script src="vendor/three.min.js" defer></script>
-<script src="js/craft.js?v=28dec4" defer></script>
-<script src="js/launch.js?v=28dec4" defer></script>
-<script src="js/voyage.js?v=28dec4" defer></script>
-<script src="js/scenes.js?v=28dec4" defer></script>
-<script src="js/hero-globe.js?v=28dec4" defer></script>
+<script src="js/craft.js?v=30dec1" defer></script>
+<script src="js/launch.js?v=30dec1" defer></script>
+<script src="js/voyage.js?v=30dec1" defer></script>
+<script src="js/scenes.js?v=30dec1" defer></script>
+<script src="js/hero-globe.js?v=30dec1" defer></script>
 </body>
 </html>
