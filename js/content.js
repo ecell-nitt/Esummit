@@ -13,18 +13,37 @@ window.SITE = {
   // While this is empty the timeline shows last year's competitions (below) instead.
   // Example: { day: 1, time: '10:00', name: 'Event name', about: 'One line about it.', pic: 'assets/events/file.jpg' }
   // pic is a wide picture (2:1) with its subject on the right; leave it out for a plain card.
+  // Add team, where, prize, judged, what and rounds (see lastYear) and the card opens a pop-up with the details.
   events: [],
 
-  // Real competitions from E-Summit ’26, from E-Cell's Unstop page.
+  // Real competitions from E-Summit ’26. Every detail is from its own page on Unstop.
   lastYear: {
     big: '’26', name: 'Nova Orbis', about: 'Last year’s summit, 6–8 March 2026',
     events: [
-      { pic: 'assets/events/pitch-storm.jpg', kind: 'Pitching',    name: 'Pitch Storm',                     about: 'Teams pitched their startup ideas to investors and mentors.' },
-      { pic: 'assets/events/escape-vc.jpg', kind: 'Simulation',  name: 'Escape VC',                       about: 'Ten minutes to save a startup from losing control.' },
-      { pic: 'assets/events/founders-war-room.jpg', kind: 'Strategy',    name: 'Founders War Room',               about: 'Sit in the CEO, CTO, CFO and CMO seats and revive a failing company.' },
-      { pic: 'assets/events/ai-bubble.jpg', kind: 'AI case',     name: 'AI Bubble',                       about: 'A three-year plan for an AI company growing too fast.' },
-      { pic: 'assets/events/structural-resilience.jpg', kind: 'Operations',  name: 'Structural Resilience Challenge', about: 'Rebuild a consumer brand’s broken supply chain.' },
-      { pic: 'assets/events/brand-forge.jpg', kind: 'Design',      name: 'Brand Forge',                     about: 'One problem statement, one complete brand identity.' }
+      { pic: 'assets/events/pitch-storm.jpg', kind: 'Pitching',    name: 'Pitch Storm',                     about: 'Teams pitched their startup ideas to investors and mentors.',
+        team: '1 to 3 people', where: 'Online round, finale on campus',
+        what: 'Put your startup idea in front of a panel of investors, mentors and industry leaders.',
+        rounds: ['Send a pitch deck on Unstop: the problem, your solution, the business model and how it grows.', 'Shortlisted teams pitch live at NIT Trichy. You get 7 minutes, then 3 minutes of questions.'], judged: 'Feasibility, innovation and market potential' },
+      { pic: 'assets/events/escape-vc.jpg', kind: 'Simulation',  name: 'Escape VC',                       about: 'Ten minutes to save a startup from losing control.',
+        team: '1 to 3 people', where: 'On campus', prize: 'Worth ₹10,000+',
+        what: 'You’re the founders of a startup that is about to lose control to its investors. Solve your way out before time runs out.',
+        rounds: ['Every team gets 10 minutes. Clear one level to unlock the next, with puzzles on strategy, numbers and startups.'], judged: 'Levels cleared, accuracy and time' },
+      { pic: 'assets/events/founders-war-room.jpg', kind: 'Strategy',    name: 'Founders War Room',               about: 'Sit in the CEO, CTO, CFO and CMO seats and revive a failing company.',
+        team: '2 to 3 people', where: 'Online round, finale on campus',
+        what: 'Find out why a company is failing, then bring it back as its CEO, CTO, CFO and CMO.',
+        rounds: ['Divide the four roles and send a revival plan of up to 6 slides on Unstop.', 'Finalists present at NIT Trichy for 12 to 15 minutes, then answer questions for 5.'] },
+      { pic: 'assets/events/ai-bubble.jpg', kind: 'AI case',     name: 'AI Bubble',                       about: 'A three-year plan for an AI company growing too fast.',
+        team: '1 to 3 people', where: 'Online',
+        what: 'You’re the consultants to Nexus AI, a company running out of money, energy and goodwill because it grew too fast.',
+        rounds: ['Show where the bubble is and why the current plan can’t last, in 5 to 6 slides.', 'Build a 3-year plan that balances AI progress with cost, energy and society, in up to 10 slides.'] },
+      { pic: 'assets/events/structural-resilience.jpg', kind: 'Operations',  name: 'Structural Resilience Challenge', about: 'Rebuild a consumer brand’s broken supply chain.',
+        team: '1 to 3 people', where: 'Report on Unstop, then a second round',
+        what: 'A fast-growing consumer brand can’t deliver any more. Redesign its supply chain so that it can.',
+        rounds: ['Send a report of up to 10 pages: what broke, and the network you would build instead.', 'Go into a second round the day after reports close.'] },
+      { pic: 'assets/events/brand-forge.jpg', kind: 'Design',      name: 'Brand Forge',                     about: 'One problem statement, one complete brand identity.',
+        team: 'On your own', where: 'Online',
+        what: 'Take one real-world problem statement and give it a complete brand identity.',
+        rounds: ['One round. The problem statement comes out when the event goes live, and you submit your finished brand on Unstop.'] }
     ]
   },
 

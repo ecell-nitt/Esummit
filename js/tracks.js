@@ -19,18 +19,18 @@
   const stops = [], planned = S.events.length > 0, old = S.lastYear;
   if (!planned && old) {
     stops.push({ big: old.big, name: old.name, about: old.about });
-    old.events.forEach(e => stops.push({ box: true, pic: e.pic, top: e.kind, tag: old.big, name: e.name, about: e.about }));
+    old.events.forEach(e => stops.push({ box: true, pic: e.pic, top: e.kind, tag: old.big, name: e.name, about: e.about, e }));
   }
   [1, 2].forEach(day => {
     const d = at(day - 1);
     stops.push({ big: ist(d, { day: 'numeric' }) + ' ' + ist(d, { month: 'short' }), name: 'Day ' + (day === 1 ? 'one' : 'two'), about: ist(d, { weekday: 'long' }) });
-    S.events.filter(e => e.day === day).forEach(e => stops.push({ box: true, pic: e.pic, top: e.time, name: e.name, about: e.about }));
+    S.events.filter(e => e.day === day).forEach(e => stops.push({ box: true, pic: e.pic, top: e.time, name: e.name, about: e.about, e }));
   });
   stops.push({ big: 'Join', name: 'Registration', about: url ? 'Open now on Unstop.' : 'Opening soon on Unstop.' });
   let side = 0;
   $('#road').innerHTML = stops.map(s => {
     if (!s.box) { side = 0; return `<li class="stop"><b class="big">${esc(s.big)}</b><i class="pin"></i><div class="under"><h3>${esc(s.name)}</h3><p>${esc(s.about)}</p></div></li>`; }
-    return `<li class="evt ${side++ % 2 ? 'low' : 'high'}"><i class="pin"></i><div class="box${s.pic ? ' has-pic' : ''}">${s.pic ? `<div class="shot"><img src="${esc(s.pic)}" alt="" width="1320" height="660" decoding="async"></div>` : ''}<small>${esc(s.top)}${s.tag ? `<span>${esc(s.tag)}</span>` : ''}</small><h3>${esc(s.name)}</h3><p>${esc(s.about)}</p></div></li>`;
+    return `<li class="evt ${side++ % 2 ? 'low' : 'high'}"><i class="pin"></i><div class="box${s.pic ? ' has-pic' : ''}">${s.pic ? `<div class="shot"><img src="${esc(s.pic)}" alt="" width="1320" height="660" decoding="async"></div>` : ''}<small>${esc(s.top)}${s.tag ? `<span>${esc(s.tag)}</span>` : ''}</small><h3>${esc(s.name)}</h3><p>${esc(s.about)}</p>${s.e.rounds ? `<button class="more" type="button" aria-haspopup="dialog" aria-label="${esc(s.name)}: team size, rounds and more"></button>` : ''}</div></li>`;
   }).join('');
 
   /* ---------- Speaker cards, one design for everybody ---------- */

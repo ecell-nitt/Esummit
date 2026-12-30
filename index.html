@@ -15,12 +15,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=30dec1">
-<link rel="stylesheet" href="css/studio.css?v=30dec1">
-<link rel="stylesheet" href="css/alterity.css?v=30dec1">
-<link rel="stylesheet" href="css/voyage.css?v=30dec1">
-<link rel="stylesheet" href="css/tracks.css?v=30dec1">
-<link rel="stylesheet" href="css/about.css?v=30dec1">
+<link rel="stylesheet" href="css/style.css?v=30dec2">
+<link rel="stylesheet" href="css/studio.css?v=30dec2">
+<link rel="stylesheet" href="css/alterity.css?v=30dec2">
+<link rel="stylesheet" href="css/voyage.css?v=30dec2">
+<link rel="stylesheet" href="css/tracks.css?v=30dec2">
+<link rel="stylesheet" href="css/about.css?v=30dec2">
+<link rel="stylesheet" href="css/visit.css?v=30dec2">
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
@@ -31,17 +32,15 @@
   </a>
   <nav id="menu" aria-label="Sections">
     <a href="#about">About</a>
-      <a href="#events">Events</a>
-    <a href="#lectures">2027 lineup</a>
-    <a href="#speakers">Past speakers</a>
-  <a href="#why-attend">Why attend</a>
+    <a href="#events">Events</a>
+    <a href="#speakers">Speakers</a>
     <a href="#reach">Impact</a>
     <a href="#sponsors">Sponsors</a>
-    <a href="#moments">Highlights</a>
+    <a href="#plan">Visit</a>
     <a href="#visit">FAQ</a>
-    <a href="#dates">Dates</a>
   </nav>
   <a class="mini" id="mini" href="#dates"></a>
+  <a class="btn nav-reg" data-register href="#registration-options">Register</a>
   <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
 
@@ -139,7 +138,7 @@
   </div>
 </section>
 
-<section class="run lineup" id="lectures" data-tone="black">
+<section class="run lineup" id="lectures" data-nav="#speakers" data-tone="black">
   <div class="run-pin">
     <div class="run-head">
       <p class="section-index">04 / 2027 Speaker Lineup</p>
@@ -228,12 +227,88 @@
   <ul class="strip" id="strip" tabindex="0" aria-label="Pictures from past events"></ul>
 </section>
 
+<section class="plan" id="plan" data-tone="black">
+  <p class="section-index">10 / Plan Your Visit</p>
+  <div class="plan-head">
+    <h2>Plan your visit</h2>
+    <div class="acts">
+      <a class="btn yellow" data-cal="google" href="#dates">Add to Google Calendar</a>
+      <button class="btn line" data-cal="ics" type="button">Apple or Outlook calendar</button>
+    </div>
+  </div>
+  <div class="plan-body">
+    <div class="ways">
+      <div class="tabs" role="tablist" aria-label="How are you coming?">
+        <button type="button" role="tab" id="tab-train" aria-controls="way-train" aria-selected="true" data-way="train">Train</button>
+        <button type="button" role="tab" id="tab-air" aria-controls="way-air" aria-selected="false" tabindex="-1" data-way="air">Flight</button>
+        <button type="button" role="tab" id="tab-bus" aria-controls="way-bus" aria-selected="false" tabindex="-1" data-way="bus">Bus</button>
+      </div>
+      <div class="way" role="tabpanel" id="way-train" aria-labelledby="tab-train">
+        <h3>Tiruchirappalli Junction <span>TPJ</span></h3>
+        <p class="far"><b>18–20 km</b> about 35 minutes by cab</p>
+        <ol>
+          <li>Get down at Tiruchirappalli Junction, the main station.</li>
+          <li>Take a cab. Or take a city bus to the Central Bus Stand, then a bus towards Thanjavur.</li>
+          <li>Get off at NIT Trichy, on Tanjore Main Road near BHEL.</li>
+        </ol>
+        <p class="tip">Does your train stop at Tiruverumbur? That station is only about 6 km from campus.</p>
+      </div>
+      <div class="way" role="tabpanel" id="way-air" aria-labelledby="tab-air" hidden>
+        <h3>Tiruchirappalli Airport <span>TRZ</span></h3>
+        <p class="far"><b>18–25 km</b> about 30 minutes by cab</p>
+        <ol>
+          <li>Fly to Tiruchirappalli International Airport.</li>
+          <li>Take a cab from the airport.</li>
+          <li>Ask for NIT Trichy, Thuvakudi, on Tanjore Main Road.</li>
+        </ol>
+        <p class="tip">The bypass is longer but usually a little quicker. It has tolls.</p>
+      </div>
+      <div class="way" role="tabpanel" id="way-bus" aria-labelledby="tab-bus" hidden>
+        <h3>Central Bus Stand, Trichy</h3>
+        <p class="far"><b>18–20 km</b> 30 to 40 minutes by bus</p>
+        <ol>
+          <li>Reach the Central Bus Stand in Trichy.</li>
+          <li>Board any bus going towards Thanjavur.</li>
+          <li>Get off at NIT Trichy, on Tanjore Main Road near BHEL.</li>
+        </ol>
+        <p class="tip">Some buses from other cities stop at the Panjappur terminus instead, about 25 km from campus.</p>
+      </div>
+    </div>
+    <figure class="lights">
+      <div class="lights-in" id="lights">
+        <canvas aria-hidden="true"></canvas>
+        <span style="--x:7;--y:10" data-on="train">Junction</span>
+        <span style="--x:7;--y:15" data-on="bus">Central Bus Stand</span>
+        <span style="--x:14;--y:23" data-on="air">Airport</span>
+        <span class="river" style="--x:33;--y:4">Kaveri</span>
+        <span class="here" style="--x:34;--y:17"><img src="assets/mark.svg" alt="" width="44" height="60">NIT Trichy</span>
+        <span class="off" style="--x:43;--y:17">Thanjavur</span>
+      </div>
+      <figcaption>A simple sketch, not to scale. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=NIT+Trichy" target="_blank" rel="noopener">Get directions in Google Maps</a></figcaption>
+    </figure>
+  </div>
+</section>
+
 <section id="visit" data-tone="white">
-  <p class="section-index">10 / FAQ &amp; Contact</p>
-  <h2>FAQ</h2>
-  <details><summary>Where is E-Summit?</summary>Join us at NIT Trichy in Tiruchirappalli, Tamil Nadu. <a href="#dates">See dates and directions</a>.</details>
-  <details><summary>How do I register?</summary><p id="registration"></p></details>
-  <details><summary>When will the lineup be confirmed?</summary>We’ll update the guest list and schedule here once the programme is confirmed.</details>
+  <p class="section-index">11 / FAQ &amp; Contact</p>
+  <div class="faq">
+    <div class="faq-side">
+      <h2>FAQ</h2>
+      <p>Still have a question? Ask us directly.</p>
+      <p><a href="#contact">Call Bavin or Tejas</a><br><a href="https://www.instagram.com/ecellnitt/" target="_blank" rel="noopener">Message @ecellnitt</a></p>
+    </div>
+    <div class="faq-list">
+      <details name="faq" open><summary>When and where is <span class="nb">E-Summit ’27</span>?</summary><p>Friday 5 and Saturday 6 February 2027, on the NIT Trichy campus in Tiruchirappalli, Tamil Nadu. <a href="#plan">Plan your visit</a></p></details>
+      <details name="faq"><summary>How do I register?</summary><p id="registration"></p></details>
+      <details name="faq"><summary>Can students from other colleges come?</summary><p>Yes. Students from more than 100 colleges have taken part in <span class="nb">E-Summit</span>.</p></details>
+      <details name="faq"><summary>Do I need a startup or a team?</summary><p>No startup needed. Last year most competitions took teams of one to three people, and Brand Forge was for individuals.</p></details>
+      <details name="faq"><summary>Which competitions will there be?</summary><p>The 2027 list will be on this page once it’s ready. To see what to expect, <a href="#events">open last year’s competitions</a> and tap any card for its rounds and team size.</p></details>
+      <details name="faq"><summary>Can I take part online?</summary><p>Last year AI Bubble and Brand Forge ran online, while Escape VC and the Pitch Storm finale were on campus. The format of each 2027 event will be on its Unstop page.</p></details>
+      <details name="faq"><summary>How do I reach NIT Trichy?</summary><p>The campus is about 20 km from Tiruchirappalli Junction and from the Central Bus Stand. Take a cab or any bus towards Thanjavur. <a href="#plan">See every route</a></p></details>
+      <details name="faq"><summary>When will the lineup be confirmed?</summary><p>We’ll update the guest list and schedule here once the programme is confirmed.</p></details>
+      <details name="faq"><summary>How can my company sponsor <span class="nb">E-Summit</span>?</summary><p>Call Bavin on <a href="tel:+917418317065">+91 74183 17065</a> or Tejas on <a href="tel:+918055743896">+91 80557 43896</a>.</p></details>
+    </div>
+  </div>
 </section>
 
 <section class="dates" id="dates" data-tone="white">
@@ -304,28 +379,49 @@
 <dialog id="viewer"><button aria-label="Close picture">×</button><img alt=""><p></p></dialog>
 
 <dialog id="registration-dialog" aria-labelledby="registration-title">
-  <h2 id="registration-title">Register on Unstop</h2>
-  <p>The registration link is coming soon. Get updates from E-Cell on Instagram in the meantime.</p>
+  <h2 id="registration-title">Registration opens soon</h2>
+  <p>It will be on Unstop. Save the dates now, and follow <span class="nb">E-Cell</span> on Instagram to hear the moment it opens.</p>
   <div class="acts">
-    <a class="btn" href="https://www.instagram.com/ecellnitt/" target="_blank" rel="noopener">Get updates on Instagram</a>
+    <a class="btn" data-cal="google" href="#dates">Add to Google Calendar</a>
+    <button class="btn line" data-cal="ics" type="button">Apple or Outlook calendar</button>
+    <a class="btn line" href="https://www.instagram.com/ecellnitt/" target="_blank" rel="noopener">Follow on Instagram</a>
     <form method="dialog"><button class="btn line" type="submit">Close</button></form>
   </div>
 </dialog>
-<script src="js/content.js?v=30dec1"></script>
+
+<!-- One competition in detail: filled by js/details.js -->
+<dialog id="event-dialog" aria-labelledby="ev-name">
+  <div class="ev-pic"><img alt="" width="1320" height="660"><div class="ev-title"><p class="ev-kind"></p><h2 id="ev-name"></h2></div></div>
+  <button type="button" class="ev-x" aria-label="Close">×</button>
+  <div class="ev-body">
+    <div><p class="ev-what"></p><dl class="ev-facts"></dl></div>
+    <div><h3>How it worked</h3><ol class="ev-rounds"></ol></div>
+  </div>
+  <div class="ev-foot">
+    <p class="ev-note"></p>
+    <div class="arrows">
+      <button type="button" class="ev-prev" aria-label="Previous event"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+      <button type="button" class="ev-next" aria-label="Next event"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+    </div>
+  </div>
+</dialog>
+<script src="js/content.js?v=30dec2"></script>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="js/arcade.js?v=30dec1"></script>
-<script src="js/tracks.js?v=30dec1"></script>
-<script src="js/main.js?v=30dec1"></script>
-<script src="js/alterity.js?v=30dec1"></script>
-<script src="js/studio.js?v=30dec1"></script>
-<script src="js/wake.js?v=30dec1"></script>
+<script src="js/arcade.js?v=30dec2"></script>
+<script src="js/tracks.js?v=30dec2"></script>
+<script src="js/main.js?v=30dec2"></script>
+<script src="js/alterity.js?v=30dec2"></script>
+<script src="js/details.js?v=30dec2"></script>
+<script src="js/plan.js?v=30dec2"></script>
+<script src="js/studio.js?v=30dec2"></script>
+<script src="js/wake.js?v=30dec2"></script>
 <script src="vendor/three.min.js" defer></script>
-<script src="js/craft.js?v=30dec1" defer></script>
-<script src="js/launch.js?v=30dec1" defer></script>
-<script src="js/voyage.js?v=30dec1" defer></script>
-<script src="js/scenes.js?v=30dec1" defer></script>
-<script src="js/hero-globe.js?v=30dec1" defer></script>
+<script src="js/craft.js?v=30dec2" defer></script>
+<script src="js/launch.js?v=30dec2" defer></script>
+<script src="js/voyage.js?v=30dec2" defer></script>
+<script src="js/scenes.js?v=30dec2" defer></script>
+<script src="js/hero-globe.js?v=30dec2" defer></script>
 </body>
 </html>

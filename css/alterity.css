@@ -63,7 +63,7 @@ footer img { width: auto; height: 84px; }
 .burger { border-color: var(--ivory); }
 .nav nav a[aria-current] { text-decoration-color: var(--acid); }
 .nav nav a:hover, .nav .mini:hover { color: var(--acid); }
-@media (max-width: 1280px) {
+@media (max-width: 1060px) {
   .nav nav {
     position: fixed; inset: 0; z-index: -1;
     display: flex; flex-direction: column; justify-content: safe center;

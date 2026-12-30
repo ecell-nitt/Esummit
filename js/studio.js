@@ -29,8 +29,6 @@
   if (registerUrl) {
     link.href = registerUrl; link.target = '_blank'; link.rel = 'noopener';
     link.textContent = 'Register on Unstop';
-    const reg = add($('#menu'), 'a', 'Register ↗');
-    reg.href = registerUrl; reg.target = '_blank'; reg.rel = 'noopener';
   } else {
     $('#registration').append('Unstop registration link coming soon. ');
     link.href = 'https://www.instagram.com/ecellnitt/';
@@ -47,7 +45,8 @@
     const active = sections.filter(s=>s.getBoundingClientRect().top < innerHeight*.38).pop();
     if (active !== current) {
       current = active;
-      links.forEach(a => a.hash === '#'+active?.id ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current'));
+      const want = active?.dataset.nav || '#'+active?.id;
+      links.forEach(a => a.hash === want ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current'));
     }
   }
   addEventListener('scroll',update,{passive:true});
