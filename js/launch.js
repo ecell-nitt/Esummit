@@ -121,7 +121,7 @@
   }
 
   let on = true, raf = 0;
-  const loop = ms => { raf = 0; if (!on) return; if (!window.TRIP?.live && !document.documentElement.classList.contains('crossing')) draw(ms);   // hidden behind the flight
+  const loop = ms => { raf = 0; if (!on) return; if (!window.TRIP?.live) draw(ms);   // hidden behind the flight
     raf = requestAnimationFrame(loop); };
   new IntersectionObserver(e => { on = e[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(loop); }).observe(stage);
   addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; }, { passive: true });
@@ -129,14 +129,10 @@
   new ResizeObserver(measure).observe(slot.parentNode);
 
   document.fonts.ready.then(() => {
-    const go = () => { t0 = performance.now() / 1000 + .15; };
-    measure();
-    if (document.documentElement.classList.contains('crossing')) { t0 = Infinity; addEventListener('crossed', go, { once: true }); const late = setInterval(() => { if (t0 !== Infinity) clearInterval(late); else if (!document.documentElement.classList.contains('crossing')) go(); }, 500); } else go();
-    draw(performance.now());
+    measure(); t0 = performance.now() / 1000 + .15; draw(performance.now());
     document.documentElement.classList.add('gl');
     raf = raf || requestAnimationFrame(loop);
   });
   // The title widens for a second on load; follow it
-  const follow = () => { let n = 0; const id = setInterval(() => { measure(); if (++n > 24) clearInterval(id); }, 60); };
-  follow(); addEventListener('crossed', follow, { once: true });
+  let n = 0; const follow = setInterval(() => { measure(); if (++n > 24) clearInterval(follow); }, 60);
 })();

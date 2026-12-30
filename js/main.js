@@ -234,8 +234,7 @@
 
   // Opening: the title stretches out to its full width
   const word = $('.word');
-  const stretch = () => gsap.from(word, { fontStretch: '50%', letterSpacing: '-.05em', duration: 1.1, ease: 'expo.out' });
-  if (document.documentElement.classList.contains('crossing')) addEventListener('crossed', stretch, { once: true }); else stretch();
+  gsap.from(word, { fontStretch: '50%', letterSpacing: '-.05em', duration: 1.1, ease: 'expo.out' });
 
   // The rocket touches down (launch.js) and the letters feel it
   addEventListener('landed', () => {

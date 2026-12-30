@@ -43,12 +43,12 @@
   light.position.set(-3, 4, 5);
   scene.add(light);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let visible = true, frame = 0, drawn = false;
+  let visible = true, frame = 0;
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   function draw(t = 0) {
     frame = 0;
     globe.rotation.set(.22, reduced.matches ? .4 : .4 + t*.00013 + scrollY*.004, -.15);
-    if (!window.TRIP?.live && !(drawn && document.documentElement.classList.contains('crossing'))) { renderer.render(scene, camera); drawn = true; }
+    if (!window.TRIP?.live) renderer.render(scene, camera);
     if (visible && !reduced.matches) frame = requestAnimationFrame(draw);
   }
   function resize() {

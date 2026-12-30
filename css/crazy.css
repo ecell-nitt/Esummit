@@ -1,17 +1,12 @@
-/* The wall of bulbs (js/bulbs.js) and the button you should not press (js/gravity.js) */
-#wall { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; transition: opacity .6s; }
-#wall.leaving { opacity: 0; }
-.crossing .stage > :not(#wall) { visibility: hidden !important; }
-.crossing .nav, .crossing .deck, .arriving .nav, .arriving .deck { opacity: 0 !important; }
-.nav { transition: opacity .7s; }
-.stage .title, .stage .theme-lockup { -webkit-user-select: none; user-select: none; }
+/* The button you should not press (js/gravity.js) */
 .trip .trip-stage:not(.live) #skip { visibility: hidden; opacity: 0; transition: none; }
 
 #dare {
   position: fixed; z-index: 19; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); translate: -50% 0;
   display: grid; justify-items: center; gap: 14px; pointer-events: none; transition: translate .45s cubic-bezier(.2, .9, .25, 1), opacity .3s;
 }
-#dare.away, .crossing #dare, .arriving #dare, body:has(.nav.flying) #dare, body:has(.nav.open) #dare { translate: -50% 130px; opacity: 0; }
+#dare.away, .nav:not(.stuck) ~ #dare, body:has(.nav.flying) #dare, body:has(.nav.open) #dare {      /* never on the first screen */
+  translate: -50% 130px; opacity: 0; visibility: hidden; }
 #dare button {
   pointer-events: auto; min-height: 44px; padding: 0 22px; border: 0; border-radius: 99px; background: #F2B700; color: var(--charcoal);
   font: 800 16px/1 var(--text); box-shadow: 0 6px 0 #8f6b00, 0 12px 22px #0007; transition: transform .1s, box-shadow .1s, background .2s;
@@ -22,14 +17,7 @@
 #dare p { margin: 0; padding: 10px 16px; border-radius: 4px; background: var(--charcoal); color: var(--ivory); font-weight: 700; font-size: 16px; box-shadow: 0 0 0 1px #efeee533; }
 #dare p:empty { display: none; }
 html:not(.lenis) #dare { display: none; }           /* needs motion */
-@media (max-width: 760px) { .nav:not(.stuck) ~ #dare { translate: -50% 130px; opacity: 0; } #dare button { font-size: 15px; min-height: 42px; } }
-
-/* Narrow windows: above the countdown, not on top of the words on the left */
-@media (min-width: 761px) and (max-width: 1240px) {
-  body:not(.weightless) .nav:not(.stuck) ~ #dare { left: auto; right: var(--pad); translate: 0 0; bottom: calc(4svh + 158px); }
-  body:not(.weightless) .nav:not(.stuck) ~ #dare.away, .crossing .nav:not(.stuck) ~ #dare, .arriving .nav:not(.stuck) ~ #dare { translate: 0 40px; }
-}
-@media (min-width: 761px) and (max-width: 1240px) and (max-height: 700px) { .nav:not(.stuck) ~ #dare { opacity: 0; visibility: hidden; } }
+@media (max-width: 760px) { #dare button { font-size: 15px; min-height: 42px; } }
 
 /* While gravity is off */
 .weightless { overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; }
