@@ -10,7 +10,7 @@ Double-click `index.html`. Or, for a local server: `python -m http.server 8000`,
 ## Edit the content
 Almost everything is in **`js/content.js`**: dates, registration link, numbers, speakers, sponsors, photos and social counts. Change it, save, refresh. The About, Why attend and contact texts are in `index.html`.
 
-When you change a file in `js/` or `css/`, also change every `?v=30dec4` in `index.html` to a new value (today’s date works). Otherwise people who visited recently can get old and new files mixed for about 10 minutes.
+When you change a file in `js/` or `css/`, also change every `?v=30dec5` in `index.html` to a new value (today’s date works). Otherwise people who visited recently can get old and new files mixed for about 10 minutes.
 
 ## ALTERITY theme
 
@@ -52,7 +52,7 @@ Vercel publishes every push to `main` at https://esummit.e-cellnitt.org/ within 
 | `css/tracks.css` | Styling for the three sideways sections |
 | `css/about.css` | About, Why attend, the last footer line, text selection colour and the mouse pointer (its block can be deleted to get the normal pointer back) |
 | `js/alterity.js` | The big ALTERITY in About, where one letter is always different |
-| `js/otherside.js`, `css/crazy.css` | “The other side”: the striped world the site opens in, and the liquid hole that follows the mouse. Press and hold on the title to cross over. If you change the title’s words or font, its letter outlines at the top of this file must be made again |
+| `js/bulbs.js`, `css/crazy.css` | The wall of light bulbs behind the first screen: the opening line (`write()`), the light that follows the mouse, and the rings |
 | `js/gravity.js` | The “Don’t press this” button: gravity goes off and everything on screen can be thrown. Remove `<div id="dare">` in `index.html` and this script to take it out |
 | `js/details.js` | The pop-up with an event’s team size, rounds and prize (`team`, `where`, `what`, `rounds` in `js/content.js`) |
 | `js/plan.js`, `css/visit.css` | Plan your visit: the map made of lights, the calendar buttons, the FAQ layout and the event pop-up’s styling |

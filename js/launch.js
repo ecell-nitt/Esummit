@@ -137,5 +137,6 @@
     raf = raf || requestAnimationFrame(loop);
   });
   // The title widens for a second on load; follow it
-  let n = 0; const follow = setInterval(() => { measure(); if (++n > 24) clearInterval(follow); }, 60);
+  const follow = () => { let n = 0; const id = setInterval(() => { measure(); if (++n > 24) clearInterval(id); }, 60); };
+  follow(); addEventListener('crossed', follow, { once: true });
 })();

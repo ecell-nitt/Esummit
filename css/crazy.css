@@ -1,10 +1,9 @@
-/* The other side (js/otherside.js) and the button you should not press (js/gravity.js) */
-#other { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
-.stage .title, .stage .theme-lockup { -webkit-user-select: none; user-select: none; }
-.crossing .stage > :not(#other) { visibility: hidden !important; }
+/* The wall of bulbs (js/bulbs.js) and the button you should not press (js/gravity.js) */
+#wall { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.crossing .stage > :not(#wall) { visibility: hidden !important; }
 .crossing .nav, .crossing .deck, .arriving .nav, .arriving .deck, .arriving .edition { opacity: 0 !important; }
 .nav, .edition { transition: opacity .7s; }
-.over :is(.deck, .edition, .theme-tagline), .over #dare { opacity: 0 !important; }
+.stage .title, .stage .theme-lockup { -webkit-user-select: none; user-select: none; }
 .trip .trip-stage:not(.live) #skip { visibility: hidden; opacity: 0; transition: none; }
 
 #dare {

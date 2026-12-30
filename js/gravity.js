@@ -62,12 +62,11 @@
       const round = el.matches('.bulb, .form-art'), k = .93, shape = { restitution: .82, friction: .02, frictionAir: .0035, density: .001 };
       const b = round ? M.Bodies.circle(cx, cy, Math.min(r.width, r.height) * .42, shape) : M.Bodies.rectangle(cx, cy, Math.max(8, r.width * k), Math.max(8, r.height * k), shape);
       const box = el.getBoundingClientRect(), moved = getComputedStyle(el).transform !== 'none';
-      const old = el.getAttribute('style');
       // Turn round the middle of the words; pieces that already have a transform keep their own centre
       if (!moved && !(el instanceof SVGElement)) el.style.transformOrigin = `${cx - box.left}px ${cy - box.top}px`;
       el.classList.add('floats');
       const s = getComputedStyle(el).translate, had = s === 'none' ? [0, 0] : null;
-      return { el, b, cx, cy, old, had, was: s };
+      return { el, b, cx, cy, r: Math.min(r.width, r.height) / 2, had };
     }).filter(i => i.had || (i.el.classList.remove('floats'), false));
     M.Composite.add(engine.world, items.map(i => i.b));
     items.forEach(i => { const { b, cx, cy } = i;      // the shock wave from the button
@@ -86,6 +85,7 @@
       if (v < .35) M.Body.setVelocity(b, { x: b.velocity.x * 1.03 + (Math.random() - .5) * .04, y: b.velocity.y * 1.03 + (Math.random() - .5) * .04 });   // nothing ever quite stops
       if (v > 42) M.Body.setSpeed(b, 42);
       if (b.position.x < -60 || b.position.x > innerWidth + 60 || b.position.y < -60 || b.position.y > innerHeight + 60) M.Body.setPosition(b, { x: Math.min(innerWidth - 40, Math.max(40, b.position.x)), y: Math.min(innerHeight - 40, Math.max(40, b.position.y)) });
+      if (v > 1.2 && window.WALL) WALL.touch(b.position.x, b.position.y, Math.min(.8, v / 9), Math.min(5, 1.6 + i.r / 26));      // moving things light the bulbs behind them
       place(i, b.position.x - i.cx, b.position.y - i.cy, b.angle);
     }
     raf = requestAnimationFrame(step);
