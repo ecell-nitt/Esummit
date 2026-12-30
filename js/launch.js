@@ -131,7 +131,7 @@
   document.fonts.ready.then(() => {
     const go = () => { t0 = performance.now() / 1000 + .15; };
     measure();
-    if (document.documentElement.classList.contains('crossing')) { t0 = Infinity; addEventListener('crossed', go, { once: true }); setTimeout(() => { if (t0 === Infinity) go(); }, 6000); } else go();
+    if (document.documentElement.classList.contains('crossing')) { t0 = Infinity; addEventListener('crossed', go, { once: true }); const late = setInterval(() => { if (t0 !== Infinity) clearInterval(late); else if (!document.documentElement.classList.contains('crossing')) go(); }, 500); } else go();
     draw(performance.now());
     document.documentElement.classList.add('gl');
     raf = raf || requestAnimationFrame(loop);

@@ -1,9 +1,9 @@
-/* The wall of bulbs in the opening (js/bulbs.js) and the button you should not press (js/gravity.js) */
+/* The wall of bulbs (js/bulbs.js) and the button you should not press (js/gravity.js) */
 #wall { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; transition: opacity .6s; }
 #wall.leaving { opacity: 0; }
 .crossing .stage > :not(#wall) { visibility: hidden !important; }
-.crossing .nav, .crossing .deck, .arriving .nav, .arriving .deck, .arriving .edition { opacity: 0 !important; }
-.nav, .edition { transition: opacity .7s; }
+.crossing .nav, .crossing .deck, .arriving .nav, .arriving .deck { opacity: 0 !important; }
+.nav { transition: opacity .7s; }
 .stage .title, .stage .theme-lockup { -webkit-user-select: none; user-select: none; }
 .trip .trip-stage:not(.live) #skip { visibility: hidden; opacity: 0; transition: none; }
 
@@ -23,6 +23,13 @@
 #dare p:empty { display: none; }
 html:not(.lenis) #dare { display: none; }           /* needs motion */
 @media (max-width: 760px) { .nav:not(.stuck) ~ #dare { translate: -50% 130px; opacity: 0; } #dare button { font-size: 15px; min-height: 42px; } }
+
+/* Narrow windows: above the countdown, not on top of the words on the left */
+@media (min-width: 761px) and (max-width: 1240px) {
+  body:not(.weightless) .nav:not(.stuck) ~ #dare { left: auto; right: var(--pad); translate: 0 0; bottom: calc(4svh + 158px); }
+  body:not(.weightless) .nav:not(.stuck) ~ #dare.away, .crossing .nav:not(.stuck) ~ #dare, .arriving .nav:not(.stuck) ~ #dare { translate: 0 40px; }
+}
+@media (min-width: 761px) and (max-width: 1240px) and (max-height: 700px) { .nav:not(.stuck) ~ #dare { opacity: 0; visibility: hidden; } }
 
 /* While gravity is off */
 .weightless { overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; }
