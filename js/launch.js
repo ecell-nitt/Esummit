@@ -121,7 +121,7 @@
   }
 
   let on = true, raf = 0;
-  const loop = ms => { raf = 0; if (!on) return; if (!window.TRIP?.live) draw(ms);   // hidden behind the flight
+  const loop = ms => { raf = 0; if (!on) return; if (!window.TRIP?.live && !document.documentElement.classList.contains('crossing')) draw(ms);   // hidden behind the flight
     raf = requestAnimationFrame(loop); };
   new IntersectionObserver(e => { on = e[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(loop); }).observe(stage);
   addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; }, { passive: true });

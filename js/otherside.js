@@ -71,6 +71,7 @@
     [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v)); return x; });
   gl.uniform1i(U.ink, 0); gl.uniform1i(U.hill, 1);
 
+  let thrift = 1, slow = 0, seenFrames = 0, given = false;    // on a slow machine: fewer pixels first, then no hole at all
   let W = 1, H = 1, ratio = 1, unit = 10, ball = [0, 0, 1, 0], home = [0, 0, 0, 0], deck = 1e4;
   const pic = document.createElement('canvas'), soft = document.createElement('canvas'), tiny = document.createElement('canvas');
   /* Draw the title where the page has it, then a blurred copy that the stripes climb over */
@@ -78,7 +79,7 @@
     const o = stage.getBoundingClientRect();
     W = o.width; H = o.height; if (!W || !H) return;
     unit = W < 760 ? Math.max(3.9, W / 88) : Math.max(6.4, Math.min(W / 130, H / 74));
-    ratio = Math.min(devicePixelRatio || 1, W < 760 ? 1.6 : 1.25);
+    ratio = Math.min(devicePixelRatio || 1, W < 760 ? 1.6 : 1.25) * thrift;
     canvas.width = Math.round(W * ratio); canvas.height = Math.round(H * ratio);
     const k = Math.min(1.5, ratio * 1.1);
     pic.width = Math.round(W * k); pic.height = Math.round(H * k);
@@ -126,19 +127,23 @@
     raf = 0;
     if (!near || document.hidden) return;
     const dt = Math.min(.05, (now - (then || now)) / 1000), t = now / 1000; then = now;
+    if (then && phase === 'live' && !document.hidden) {
+      seenFrames++; if (dt > .026) slow++;
+      if (seenFrames === 70) { if (slow > 40) { if (thrift > .5) { thrift *= .7; measure(); } else given = true; } seenFrames = slow = 0; }
+    }
     const launched = LAUNCH.p > .004 || window.TRIP?.live;
-    if (!began) began = now;
+    if (!began || (phase === 'open' && !ready && now - first < 4000)) { began = now; first ||= now; }      // the stripes flow while the rest of the page loads
     const age = (now - began) / 1000;
     let rise = 1;
     if (phase === 'open') {
       // Flat stripes, the title swells out of them, then everything drains away
-      const q = clamp((age - .25) / 1.15); rise = q <= 0 ? 0 : 1 - Math.pow(2, -9 * q) * Math.cos(q * 9.5);
-      if (age > 1.75 || launched) { phase = 'drain'; began = now; big = Math.hypot(W, H) * .62; root.classList.remove('crossing'); root.classList.add('arriving'); flood = 0; dispatchEvent(new Event('crossed')); }
+      const q = clamp((age - .4) / 1.15); rise = q <= 0 ? 0 : 1 - Math.pow(2, -9 * q) * Math.cos(q * 9.5);
+      if (age > 1.95 || launched) { phase = 'drain'; began = now; big = Math.hypot(W, H) * .62; root.classList.remove('crossing'); root.classList.add('arriving'); flood = 0; dispatchEvent(new Event('crossed')); }
     }
     // Where the hole wants to be: with the mouse, or on its own walk across the title
     const alone = now - mouse.last > 2600, cx = (home[0] + home[2]) / 2, cy = (home[1] + home[3]) / 2, full = clamp(Math.min(W * .115, H * .19), 58, 170);
     const gx = alone ? cx + Math.sin(t * .62) * (home[2] - home[0]) * .43 : mouse.x, gy = alone ? Math.min(deck - full * 1.12, cy + Math.sin(t * 1.07 + .8) * (home[3] - home[1]) * .42) : mouse.y;     // alone, it keeps off the words below
-    let want = launched || document.body.classList.contains('weightless') ? 0 : !alone && mouse.calmZone ? full * .16 : full;
+    let want = launched || given || document.body.classList.contains('weightless') ? 0 : !alone && mouse.calmZone ? full * .16 : full;
     if (held) want = Math.hypot(W, H) * 1.05;
     if (phase === 'drain') {
       const q = clamp((now - began) / 1150); base = want + (big - want) * (1 - ease(q));
@@ -169,10 +174,11 @@
       gl.uniform3fv(U.blob, blobs); gl.uniform4fv(U.ball, ball); gl.uniform2f(U.eye, eye.x, eye.y);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
-    if (launched && base < 2 && phase === 'live') { sleeping = true; return; }      // wakes when the page is back at the top
+    if ((launched || given) && base < 2 && phase === 'live') { sleeping = true; return; }      // wakes when the page is back at the top
     raf = requestAnimationFrame(draw);
   }
-  let sleeping = false;
+  let sleeping = false, ready = document.readyState !== 'loading', first = 0;
+  document.addEventListener('DOMContentLoaded', () => { ready = true; });
   const wake = () => { if (!raf) { sleeping = false; then = 0; raf = requestAnimationFrame(draw); } };
 
   addEventListener('pointermove', e => {
@@ -185,7 +191,7 @@
     e.preventDefault(); held = true;
   });
   ['pointerup', 'pointercancel', 'blur'].forEach(n => addEventListener(n, () => { held = false; }));
-  addEventListener('scroll', () => { if (sleeping && LAUNCH.p <= .02 && scrollY < innerHeight * .5) setTimeout(wake, 300); }, { passive: true });
+  addEventListener('scroll', () => { if (sleeping && !given && LAUNCH.p <= .02 && scrollY < innerHeight * .5) setTimeout(wake, 300); }, { passive: true });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !sleeping) wake(); });
   new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near && !sleeping) wake(); }).observe(stage);
 

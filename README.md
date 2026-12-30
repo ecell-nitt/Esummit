@@ -10,7 +10,7 @@ Double-click `index.html`. Or, for a local server: `python -m http.server 8000`,
 ## Edit the content
 Almost everything is in **`js/content.js`**: dates, registration link, numbers, speakers, sponsors, photos and social counts. Change it, save, refresh. The About, Why attend and contact texts are in `index.html`.
 
-When you change a file in `js/` or `css/`, also change every `?v=30dec3` in `index.html` to a new value (today’s date works). Otherwise people who visited recently can get old and new files mixed for about 10 minutes.
+When you change a file in `js/` or `css/`, also change every `?v=30dec4` in `index.html` to a new value (today’s date works). Otherwise people who visited recently can get old and new files mixed for about 10 minutes.
 
 ## ALTERITY theme
 
