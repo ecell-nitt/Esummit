@@ -190,11 +190,9 @@ html:not(.sideways) .box { height: 180px; }
 .past-row::-webkit-scrollbar { display: none; }
 .past-row .person { flex: none; width: min((100vw - 2 * var(--pad) - 3 * var(--gap)) / 4, 50svh); scroll-snap-align: start; }
 .past-row:focus-visible { outline: 3px solid var(--olive); outline-offset: 6px; }
-.past-nav { display: flex; align-items: center; justify-content: space-between; margin-top: clamp(18px, 3svh, 34px); }
-#past-at { margin: 0; font: 850 clamp(19px, 1.6vw, 26px)/1 var(--display); font-stretch: 82%; }
+.past-nav { display: flex; align-items: center; justify-content: flex-end; margin-top: clamp(18px, 3svh, 34px); }
 .past-nav .arrows button { width: 58px; height: 58px; transition: background .2s, opacity .2s; }
 #past-next { background: var(--acid); }
-.past-nav .arrows button:disabled { opacity: .3; background: none; cursor: default; }
 @media (max-width: 1000px) { .past-row .person { width: min((100vw - 2 * var(--pad) - 2 * var(--gap)) / 2.5, 50svh); } }
 @media (max-width: 760px) { .past-row .person { width: min(100vw - 2 * var(--pad) - 34px, 50svh); } }
 @media (min-width: 761px) {

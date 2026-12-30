@@ -66,8 +66,7 @@ main .theme .odd {
     }
   }
   html, dialog { cursor: var(--arrow); }
-  :is(a, button, summary, .btn, .strip button, dialog button, #skip, .more, .tabs button, #dare button):not(:disabled) { cursor: var(--rocket); }
-  .past-nav .arrows button:disabled { cursor: var(--arrow); }
+  :is(a, button, summary, .btn, .strip button, dialog button, #skip, .more, .tabs button):not(:disabled) { cursor: var(--rocket); }
 }
 
 @media (max-width: 760px) {

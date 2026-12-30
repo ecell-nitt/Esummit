@@ -32,3 +32,4 @@
 .trip-line.trip-dark { color: var(--charcoal); }
 @media (min-width: 761px) { .trip-word { left: var(--pad); right: auto; font-size: clamp(20px, 2vw, 34px); bottom: 5.4svh; } }
 .hero { mask-image: none !important; }
+.trip .trip-stage:not(.live) #skip { visibility: hidden; opacity: 0; transition: none; }

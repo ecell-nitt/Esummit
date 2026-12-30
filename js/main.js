@@ -228,7 +228,6 @@
   gsap.registerPlugin(ScrollTrigger);
   lenis = new Lenis({ lerp: .11, prevent: el => el.closest?.('dialog, .nav.open nav') });
   lenis.on('scroll', () => { ScrollTrigger.update(); tone(); });
-  window.LENIS = lenis;
   gsap.ticker.add(t => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
 

@@ -38,31 +38,45 @@
   const card = p => `<li class="person"><div class="face">${p.photo
     ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" width="620" height="620">`
     : `<span aria-hidden="true">${esc(initials(p.name))}</span>`}</div><b>${esc(p.name)}</b><p>${esc(p.role)}</p>${p.year ? `<small>E-Summit ${esc(p.year)}</small>` : ''}</li>`;
-  $('#past').innerHTML = S.speakers.map(card).join('');
 
-  /* ---------- Past speakers: the row stays put, arrows or a swipe turn it ---------- */
-  const past = $('#past'), people = $$('.person', past), prev = $('#past-prev'), next = $('#past-next');
+  /* ---------- Past speakers: the row stays put, arrows or a swipe turn it, and after the last speaker comes the first ---------- */
+  const past = $('#past'), COUNT = S.speakers.length;
+  // The same row three times. You are always in the middle one, so there is a next speaker on both sides.
+  const row = S.speakers.map(p => card(p).replace('<li class="person">', '<li class="person"><div class="leaf">').replace(/<\/li>$/, '</div></li>')).join(''), copy = row.replaceAll('<li class="person"', '<li class="person" aria-hidden="true"');
+  past.innerHTML = copy + row + copy;
+  const people = $$('.person', past), leaves = $$('.leaf', past);           // the leaf turns, never the card itself: rows snap to the cards
   const pitch = () => people[1].offsetLeft - people[0].offsetLeft;
   const shown = () => Math.max(1, Math.round((past.clientWidth - parseFloat(getComputedStyle(past).paddingLeft)) / pitch() - .3));
-  const first = () => Math.min(people.length - 1, Math.round(past.scrollLeft / pitch()));
+  let at0 = COUNT, held = false, rest = 0, wide = 0, sent = -1e9;                    // at0: the speaker at the left edge, or on the way there
+  const jump = i => past.scrollTo({ left: i * pitch(), behavior: 'instant' });
+  function centre() {                                                   // back into the middle row; it looks the same, so nobody sees it
+    const w = pitch(), i = past.scrollLeft / w, by = i < COUNT * .4 ? COUNT : i > COUNT * 1.6 ? -COUNT : 0;
+    if (by) { past.scrollTo({ left: past.scrollLeft + by * w, behavior: 'instant' }); at0 += by; }
+  }
   function turn() {
-    const most = past.scrollWidth - past.clientWidth, x = past.scrollLeft, w = pitch(), n = shown(), end = x > most - 4;
-    const from = end && n > 1 ? people.length - n : first(), to = Math.min(people.length, from + n);
-    prev.disabled = x < 4; next.disabled = end;
-    $('#past-at').textContent = (n > 1 ? `${from + 1}–${to}` : from + 1) + ` of ${people.length}`;
     if (calm) return;
-    const xe = x + Math.max(0, (x - most + w) / w) * ((people.length - n) * w - most);      // so the last page also ends flat
-    people.forEach((p, i) => {                     // cards swing in like doors as they reach the edge
-      const at = (people[i].offsetLeft - people[0].offsetLeft - xe) / w, over = at < 0 ? at : Math.max(0, at - (n - 1)), d = Math.max(-1.4, Math.min(1.4, over));
+    const x = past.scrollLeft, w = pitch(), n = shown();
+    leaves.forEach((p, i) => {                     // cards swing in like doors as they reach the edge
+      const at = i - x / w, over = at < 0 ? at : Math.max(0, at - (n - 1)), d = Math.max(-1.4, Math.min(1.4, over));
       p.style.transformOrigin = d < 0 ? '100% 50%' : '0 50%';
-      p.style.transform = d ? `perspective(1100px) rotateY(${-d * 52}deg) scale(${1 - Math.abs(d) * .06})` : '';
+      p.style.transform = Math.abs(d) > .002 ? `perspective(1100px) rotateY(${-d * 52}deg) scale(${1 - Math.abs(d) * .06})` : '';
     });
   }
-  const go = dir => past.scrollTo({ left: (first() + dir * shown()) * pitch(), behavior: calm ? 'auto' : 'smooth' });
-  prev.onclick = () => go(-1); next.onclick = () => go(1);
+  const settle = () => { clearTimeout(rest); rest = setTimeout(() => { if (held) return; const i = past.scrollLeft / pitch(); if (Math.abs(i - at0) > .05 && performance.now() - sent < 1200) return settle(); at0 = Math.round(i); centre(); }, 140); };
+  const go = dir => {
+    if (Math.abs(past.scrollLeft / pitch() - at0) > .05) jump(at0);       // tapped again before the last turn ended: finish that one first
+    centre();
+    at0 += dir * shown(); sent = performance.now();
+    past.scrollTo({ left: at0 * pitch(), behavior: calm ? 'instant' : 'smooth' });
+  };
+  $('#past-prev').onclick = () => go(-1); $('#past-next').onclick = () => go(1);
   past.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(e.key === 'ArrowRight' ? 1 : -1); } });
-  past.addEventListener('scroll', turn, { passive: true });
-  new ResizeObserver(turn).observe(past);
+  past.addEventListener('scroll', () => { turn(); settle(); }, { passive: true });
+  past.addEventListener('touchstart', () => { held = true; sent = -1e9; }, { passive: true });
+  ['touchend', 'touchcancel'].forEach(t => past.addEventListener(t, () => { held = false; settle(); }, { passive: true }));
+  new ResizeObserver(() => { if (past.clientWidth !== wide) { wide = past.clientWidth; jump(at0); } turn(); }).observe(past);
+  // Load every photo a little before the row is reached, so none is missing when it loops
+  new IntersectionObserver((e, me) => { if (e[0].isIntersecting) { me.disconnect(); $$('img', past).forEach(i => { i.loading = 'eager'; }); } }, { rootMargin: '900px 0px' }).observe(past);
 
   /* ---------- 2027 lineup: a hall of pillars that hides the speakers (js/arcade.js), until there are names ---------- */
   const lineup = $('#lectures');
