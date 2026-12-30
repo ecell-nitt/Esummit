@@ -151,7 +151,7 @@ html:not(.sideways) :is(.stop, .evt) { --lift: 0px; }
 .units b.rolling { display: flex; }
 .units b.rolling > i { display: block; height: .84em; overflow: hidden; }
 .units b.rolling em { display: block; font-style: normal; line-height: .84em; }
-.units b.rolling em > em { height: .84em; }
+.units b.rolling em > em { height: .84em; position: relative; top: .055em; }      /* the shapes stand a little taller than their line */
 #rings .sponsor-card p span { color: inherit; font-size: inherit; }
 /* Boxes on short screens */
 html:not(.sideways) .box { height: 180px; }

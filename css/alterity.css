@@ -154,7 +154,7 @@ footer img { width: auto; height: 84px; }
 .registration-status {
   margin-top: 12px; font-size: 14px; line-height: 1.4; color: inherit;
 }
-.registration-status a { display: inline-block; margin-left: 5px; }
+.registration-status a { display: inline-block; }
 #registration-options:focus { outline: 2px solid var(--acid); outline-offset: 4px; }
 
 .progs div, .progs div:last-child, #people, #people li { border-color: #17191466; }
