@@ -1,0 +1,34 @@
+/* The other side (js/otherside.js) and the button you should not press (js/gravity.js) */
+#other { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+.stage .title, .stage .theme-lockup { -webkit-user-select: none; user-select: none; }
+.crossing .stage > :not(#other) { visibility: hidden !important; }
+.crossing .nav, .crossing .deck, .arriving .nav, .arriving .deck, .arriving .edition { opacity: 0 !important; }
+.nav, .edition { transition: opacity .7s; }
+.over :is(.deck, .edition, .theme-tagline), .over #dare { opacity: 0 !important; }
+.trip .trip-stage:not(.live) #skip { visibility: hidden; opacity: 0; transition: none; }
+
+#dare {
+  position: fixed; z-index: 19; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); translate: -50% 0;
+  display: grid; justify-items: center; gap: 14px; pointer-events: none; transition: translate .45s cubic-bezier(.2, .9, .25, 1), opacity .3s;
+}
+#dare.away, .crossing #dare, .arriving #dare, body:has(.nav.flying) #dare, body:has(.nav.open) #dare { translate: -50% 130px; opacity: 0; }
+#dare button {
+  pointer-events: auto; min-height: 44px; padding: 0 22px; border: 0; border-radius: 99px; background: #F2B700; color: var(--charcoal);
+  font: 800 16px/1 var(--text); box-shadow: 0 6px 0 #8f6b00, 0 12px 22px #0007; transition: transform .1s, box-shadow .1s, background .2s;
+}
+#dare button:hover { background: #ffcb1f; }
+#dare button:active, .weightless #dare button { transform: translateY(5px); box-shadow: 0 1px 0 #8f6b00, 0 4px 10px #0007; }
+#dare button:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
+#dare p { margin: 0; padding: 10px 16px; border-radius: 4px; background: var(--charcoal); color: var(--ivory); font-weight: 700; font-size: 16px; box-shadow: 0 0 0 1px #efeee533; }
+#dare p:empty { display: none; }
+html:not(.lenis) #dare { display: none; }           /* needs motion */
+@media (max-width: 760px) { .nav:not(.stuck) ~ #dare { translate: -50% 130px; opacity: 0; } #dare button { font-size: 15px; min-height: 42px; } }
+
+/* While gravity is off */
+.weightless { overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; }
+.weightless a, .weightless button:not(#dare button), .weightless summary { cursor: inherit; }
+.weightless .floats { will-change: translate, rotate; animation: none !important; }
+.weightless main > section { overflow: visible; }
+.shock { position: fixed; z-index: 18; width: 20px; height: 20px; margin: -10px; border: 3px solid #F2B700; border-radius: 50%; pointer-events: none; animation: shock .8s cubic-bezier(.1, .7, .3, 1) forwards; }
+@keyframes shock { to { transform: scale(150); opacity: 0; border-width: .3px; } }
+.weightless .nav::before, .weightless .nav .progress { opacity: 0; }

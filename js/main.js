@@ -228,12 +228,13 @@
   gsap.registerPlugin(ScrollTrigger);
   lenis = new Lenis({ lerp: .11, prevent: el => el.closest?.('dialog, .nav.open nav') });
   lenis.on('scroll', () => { ScrollTrigger.update(); tone(); });
+  window.LENIS = lenis;
   gsap.ticker.add(t => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
 
   // Opening: the title stretches out to its full width
   const word = $('.word');
-  gsap.from(word, { fontStretch: '50%', letterSpacing: '-.05em', duration: 1.1, ease: 'expo.out' });
+  if (!document.documentElement.classList.contains('crossing')) gsap.from(word, { fontStretch: '50%', letterSpacing: '-.05em', duration: 1.1, ease: 'expo.out' });
 
   // The rocket touches down (launch.js) and the letters feel it
   addEventListener('landed', () => {

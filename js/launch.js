@@ -129,7 +129,10 @@
   new ResizeObserver(measure).observe(slot.parentNode);
 
   document.fonts.ready.then(() => {
-    measure(); t0 = performance.now() / 1000 + .15; draw(performance.now());
+    const go = () => { t0 = performance.now() / 1000 + .15; };
+    measure();
+    if (document.documentElement.classList.contains('crossing')) { t0 = Infinity; addEventListener('crossed', go, { once: true }); setTimeout(() => { if (t0 === Infinity) go(); }, 6000); } else go();
+    draw(performance.now());
     document.documentElement.classList.add('gl');
     raf = raf || requestAnimationFrame(loop);
   });
